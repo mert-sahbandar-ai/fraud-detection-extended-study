@@ -1,0 +1,11 @@
+dataset_key,variant,comparison,AP_difference,CI_low,CI_high,interval_excludes_0
+ieee,main,Random forest minus Logistic regression,0.2727264714319659,0.2610813634891006,0.2844155971179233,True
+ieee,main,XGBoost minus Logistic regression,0.27517936363804346,0.2637992272579322,0.28618584782681145,True
+paysim,A_all_with_balances,Random forest minus Logistic regression,0.13498337172875505,0.12682610539875025,0.14368469003161552,True
+paysim,A_all_with_balances,XGBoost minus Logistic regression,0.15464952936909596,0.14571248585235208,0.16347052351485575,True
+paysim,B_all_without_balances,Random forest minus Logistic regression,0.19476763428234817,0.1826997227748534,0.20717747845836504,True
+paysim,B_all_without_balances,XGBoost minus Logistic regression,0.18922875071814643,0.1764045368594172,0.20263471378355774,True
+paysim,C_transfer_cashout_with_balances,Random forest minus Logistic regression,0.13098996674074923,0.12234223174572462,0.13906192179836016,True
+paysim,C_transfer_cashout_with_balances,XGBoost minus Logistic regression,0.14271098691146858,0.13374019438496776,0.15141752444142578,True
+ulb,main,Random forest minus Logistic regression,0.05926694146388243,-0.0012002670348464028,0.13699585305580134,False
+ulb,main,XGBoost minus Logistic regression,0.03964028252613022,-0.018263732371650084,0.11615553005421904,False

@@ -1,0 +1,215 @@
+{
+  "dataset_key": "ulb",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.4.1",
+    "matplotlib": "3.10.0",
+    "cpu_cores": 2
+  },
+  "seed": 42,
+  "fast_mode": false,
+  "n_bootstrap": 1000,
+  "grids": {
+    "LR_C": [
+      0.001,
+      0.01,
+      0.1,
+      1,
+      10
+    ],
+    "RF": [
+      {
+        "min_samples_leaf": 1
+      },
+      {
+        "min_samples_leaf": 5
+      },
+      {
+        "min_samples_leaf": 20
+      }
+    ],
+    "RF_trees": 200,
+    "RF_max_samples": 200000,
+    "XGB": [
+      {
+        "max_depth": 4
+      },
+      {
+        "max_depth": 6
+      },
+      {
+        "max_depth": 8
+      }
+    ]
+  },
+  "splits": {
+    "main": {
+      "train": {
+        "rows": 170888.0,
+        "fraud": 360.0,
+        "fraud_percent": 0.2107,
+        "time_start": 0.0,
+        "time_end": 120396.0
+      },
+      "validation": {
+        "rows": 56957.0,
+        "fraud": 57.0,
+        "fraud_percent": 0.1001,
+        "time_start": 120397.0,
+        "time_end": 145247.0
+      },
+      "test": {
+        "rows": 56962.0,
+        "fraud": 75.0,
+        "fraud_percent": 0.1317,
+        "time_start": 145248.0,
+        "time_end": 172792.0
+      }
+    }
+  },
+  "details": {
+    "main": {
+      "Logistic regression": {
+        "selected": {
+          "C": 10
+        },
+        "validation_AP_grid": {
+          "0.001": 0.62235,
+          "0.01": 0.73303,
+          "0.1": 0.75541,
+          "1": 0.75617,
+          "10": 0.75639
+        },
+        "convergence_warnings": 0,
+        "threshold": 0.9999854360618853,
+        "validation_F1": 0.7676767676767676,
+        "validation_AP": 0.7563885974133125,
+        "top_coefficients": {
+          "V4": 1.2986353003081792,
+          "V12": -1.014074103366043,
+          "V14": -0.951127931101709,
+          "V10": -0.7439421215268861,
+          "V8": -0.6736152204027248,
+          "V9": -0.4620829865366156,
+          "V16": -0.4444843405574734,
+          "V13": -0.4326035134629227,
+          "V24": -0.4322582713417181,
+          "V6": -0.4294543977364025
+        }
+      },
+      "Random forest": {
+        "selected": {
+          "min_samples_leaf": 5
+        },
+        "validation_AP_grid": {
+          "{\"min_samples_leaf\": 1}": 0.7692,
+          "{\"min_samples_leaf\": 5}": 0.77223,
+          "{\"min_samples_leaf\": 20}": 0.76635
+        },
+        "max_samples_per_tree": null,
+        "threshold": 0.3789810335681296,
+        "validation_F1": 0.8269230769230769,
+        "validation_AP": 0.7722266062461454,
+        "top_importance": {
+          "V10": 0.1583430893728118,
+          "V14": 0.14630201425676675,
+          "V4": 0.10155387188161238,
+          "V12": 0.10003049636528677,
+          "V17": 0.09460251961443641,
+          "V11": 0.07866169337715091,
+          "V7": 0.04556772294223681,
+          "V16": 0.04551406654813085,
+          "V3": 0.03330695163477155,
+          "V2": 0.020609083014828517
+        }
+      },
+      "XGBoost": {
+        "selected": {
+          "max_depth": 4,
+          "best_iteration": 609
+        },
+        "validation_AP_grid": {
+          "{\"max_depth\": 4}": 0.79487,
+          "{\"max_depth\": 6}": 0.79091,
+          "{\"max_depth\": 8}": 0.78926
+        },
+        "scale_pos_weight": 473.69,
+        "threshold": 0.9812348484992981,
+        "validation_F1": 0.8316831683168316,
+        "validation_AP": 0.79487334252604,
+        "top_gain": {
+          "V14": 4010.34326171875,
+          "V17": 1163.04736328125,
+          "V4": 905.4421997070312,
+          "V10": 725.4989624023438,
+          "V12": 388.1125793457031,
+          "V8": 307.1426086425781,
+          "V21": 232.21343994140625,
+          "V20": 209.98020935058594,
+          "V19": 209.55438232421875,
+          "V7": 204.9146728515625
+        }
+      }
+    }
+  },
+  "paired_AP_differences": {
+    "main": {
+      "Random forest minus Logistic regression": {
+        "AP_difference": 0.05926694146388243,
+        "CI": [
+          -0.0012002670348464028,
+          0.13699585305580134
+        ],
+        "share_of_resamples_better": 0.972
+      },
+      "XGBoost minus Logistic regression": {
+        "AP_difference": 0.03964028252613022,
+        "CI": [
+          -0.018263732371650084,
+          0.11615553005421904
+        ],
+        "share_of_resamples_better": 0.796
+      }
+    }
+  },
+  "notes": {
+    "features": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V25",
+      "V26",
+      "V27",
+      "V28",
+      "log_amount"
+    ],
+    "excluded": [
+      "Time (used for the split)",
+      "Class (target)"
+    ]
+  }
+}

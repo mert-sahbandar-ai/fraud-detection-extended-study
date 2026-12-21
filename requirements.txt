@@ -1,0 +1,9 @@
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.6.1
+xgboost==3.4.1
+matplotlib==3.10.0
+kagglehub
+# 05_comparison.ipynb also uses tabulate and jinja2 for the Markdown and LaTeX tables
+tabulate
+jinja2
