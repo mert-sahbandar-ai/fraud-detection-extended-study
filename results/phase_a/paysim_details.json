@@ -1,0 +1,293 @@
+{
+  "dataset_key": "paysim",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.4.1",
+    "matplotlib": "3.10.0",
+    "cpu_cores": 12
+  },
+  "seed": 42,
+  "fast_mode": false,
+  "n_bootstrap": 1000,
+  "grids": {
+    "LR_C": [
+      0.001,
+      0.01,
+      0.1,
+      1,
+      10
+    ],
+    "RF": [
+      {
+        "min_samples_leaf": 1
+      },
+      {
+        "min_samples_leaf": 5
+      },
+      {
+        "min_samples_leaf": 20
+      }
+    ],
+    "RF_trees": 200,
+    "RF_max_samples": 200000,
+    "XGB": [
+      {
+        "max_depth": 4
+      },
+      {
+        "max_depth": 6
+      },
+      {
+        "max_depth": 8
+      }
+    ]
+  },
+  "splits": {
+    "full": {
+      "train": {
+        "rows": 3820599.0,
+        "fraud": 3193.0,
+        "fraud_percent": 0.0836,
+        "time_start": 1.0,
+        "time_end": 281.0
+      },
+      "validation": {
+        "rows": 1293285.0,
+        "fraud": 770.0,
+        "fraud_percent": 0.0595,
+        "time_start": 282.0,
+        "time_end": 355.0
+      },
+      "test": {
+        "rows": 1248736.0,
+        "fraud": 4250.0,
+        "fraud_percent": 0.3403,
+        "time_start": 356.0,
+        "time_end": 743.0
+      }
+    }
+  },
+  "details": {
+    "A_all_with_balances": {
+      "Logistic regression": {
+        "selected": {
+          "C": 0.1
+        },
+        "validation_AP_grid": {
+          "0.001": 0.59638,
+          "0.01": 0.60035,
+          "0.1": 0.60073,
+          "1": 0.60006,
+          "10": 0.59991
+        },
+        "convergence_warnings": 0,
+        "threshold": 0.9077034776648674,
+        "validation_F1": 0.6158977209560867,
+        "validation_AP": 0.6007280905358863,
+        "top_coefficients": {
+          "log_oldbalanceOrg": 5.833378860680128,
+          "type=CASH_OUT": 3.2921005786725943,
+          "type=PAYMENT": -3.160445422006108,
+          "log_newbalanceOrig": -2.857565086324316,
+          "log_newbalanceDest": -2.379159723732642,
+          "type=TRANSFER": 1.666280426701407,
+          "type=CASH_IN": -1.251184642061441,
+          "log_amount": -0.9772382436823143,
+          "type=DEBIT": -0.29351018810423973,
+          "log_oldbalanceDest": 0.08349161900604685
+        }
+      },
+      "Random forest": {
+        "selected": {
+          "min_samples_leaf": 1
+        },
+        "validation_AP_grid": {
+          "{\"min_samples_leaf\": 1}": 0.8815,
+          "{\"min_samples_leaf\": 5}": 0.87208,
+          "{\"min_samples_leaf\": 20}": 0.84431
+        },
+        "max_samples_per_tree": 200000,
+        "threshold": 0.175,
+        "validation_F1": 0.8332140300644238,
+        "validation_AP": 0.8814986405759209,
+        "top_importance": {
+          "log_oldbalanceOrg": 0.3027334599540852,
+          "log_amount": 0.17071876007043382,
+          "log_newbalanceOrig": 0.15624917608502203,
+          "log_newbalanceDest": 0.079269324673638,
+          "type=TRANSFER": 0.07895345303820121,
+          "type=PAYMENT": 0.0771494029970667,
+          "log_oldbalanceDest": 0.0627652081522545,
+          "type=CASH_OUT": 0.0362613309364903,
+          "type=CASH_IN": 0.03574836271154889,
+          "type=DEBIT": 0.0001515213812593298
+        }
+      },
+      "XGBoost": {
+        "selected": {
+          "max_depth": 8,
+          "best_iteration": 310
+        },
+        "validation_AP_grid": {
+          "{\"max_depth\": 4}": 0.90517,
+          "{\"max_depth\": 6}": 0.9104,
+          "{\"max_depth\": 8}": 0.91121
+        },
+        "scale_pos_weight": 1195.55,
+        "threshold": 0.9968354105949402,
+        "validation_F1": 0.8363903154805576,
+        "validation_AP": 0.91121193590045,
+        "top_gain": {
+          "log_newbalanceOrig": 33092.58984375,
+          "type=CASH_IN": 26439.71875,
+          "type=PAYMENT": 26316.4453125,
+          "type=TRANSFER": 3135.889892578125,
+          "log_oldbalanceOrg": 3094.60791015625,
+          "type=CASH_OUT": 1447.949951171875,
+          "log_amount": 1297.03466796875,
+          "log_newbalanceDest": 579.1812744140625,
+          "type=DEBIT": 434.3670959472656,
+          "log_oldbalanceDest": 321.51824951171875
+        }
+      }
+    },
+    "D_pre_transaction_balances": {
+      "Logistic regression": {
+        "selected": {
+          "C": 0.001
+        },
+        "validation_AP_grid": {
+          "0.001": 0.061,
+          "0.01": 0.04519,
+          "0.1": 0.04315,
+          "1": 0.04279,
+          "10": 0.04272
+        },
+        "convergence_warnings": 0,
+        "threshold": 0.9681641733546305,
+        "validation_F1": 0.15668202764976957,
+        "validation_AP": 0.060998060634026546,
+        "top_coefficients": {
+          "log_oldbalanceOrg": 3.957270801158893,
+          "type=CASH_OUT": 2.48047051535734,
+          "type=PAYMENT": -1.854050712133656,
+          "type=CASH_IN": -1.8067757452683664,
+          "type=TRANSFER": 1.651887334179642,
+          "log_amount": -0.6713924299511945,
+          "log_oldbalanceDest": -0.5878275344027379,
+          "type=DEBIT": -0.23280780985263094
+        }
+      },
+      "Random forest": {
+        "selected": {
+          "min_samples_leaf": 1
+        },
+        "validation_AP_grid": {
+          "{\"min_samples_leaf\": 1}": 0.73453,
+          "{\"min_samples_leaf\": 5}": 0.72102,
+          "{\"min_samples_leaf\": 20}": 0.66465
+        },
+        "max_samples_per_tree": 200000,
+        "threshold": 0.31,
+        "validation_F1": 0.7334754797441365,
+        "validation_AP": 0.7345327641879059,
+        "top_importance": {
+          "log_oldbalanceOrg": 0.3072329417148469,
+          "log_amount": 0.2432109015792166,
+          "log_oldbalanceDest": 0.12132132823269615,
+          "type=TRANSFER": 0.10230762182441787,
+          "type=PAYMENT": 0.09530059988837589,
+          "type=CASH_IN": 0.0805717555241689,
+          "type=CASH_OUT": 0.04912040163819026,
+          "type=DEBIT": 0.0009344495980873938
+        }
+      },
+      "XGBoost": {
+        "selected": {
+          "max_depth": 6,
+          "best_iteration": 573
+        },
+        "validation_AP_grid": {
+          "{\"max_depth\": 4}": 0.79473,
+          "{\"max_depth\": 6}": 0.80119,
+          "{\"max_depth\": 8}": 0.79986
+        },
+        "scale_pos_weight": 1195.55,
+        "threshold": 0.9957908391952515,
+        "validation_F1": 0.778523489932886,
+        "validation_AP": 0.8011941190764009,
+        "top_gain": {
+          "type=CASH_IN": 36678.01953125,
+          "type=PAYMENT": 18803.515625,
+          "type=CASH_OUT": 6019.96142578125,
+          "type=TRANSFER": 4948.03662109375,
+          "log_oldbalanceOrg": 3537.91455078125,
+          "log_amount": 2417.517333984375,
+          "log_oldbalanceDest": 855.1270141601562,
+          "type=DEBIT": 410.2208251953125
+        }
+      }
+    }
+  },
+  "paired_AP_differences": {
+    "A_all_with_balances": {
+      "Random forest minus Logistic regression": {
+        "AP_difference": 0.13498337172875505,
+        "CI": [
+          0.12682610539875025,
+          0.14368469003161552
+        ],
+        "share_of_resamples_better": 1.0
+      },
+      "XGBoost minus Logistic regression": {
+        "AP_difference": 0.15464952936909596,
+        "CI": [
+          0.14571248585235208,
+          0.16347052351485575
+        ],
+        "share_of_resamples_better": 1.0
+      }
+    },
+    "D_pre_transaction_balances": {
+      "Random forest minus Logistic regression": {
+        "AP_difference": 0.596209754471517,
+        "CI": [
+          0.5836719282399933,
+          0.609079315002877
+        ],
+        "share_of_resamples_better": 1.0
+      },
+      "XGBoost minus Logistic regression": {
+        "AP_difference": 0.6629245185703422,
+        "CI": [
+          0.6503629125779494,
+          0.6751473361390072
+        ],
+        "share_of_resamples_better": 1.0
+      }
+    }
+  },
+  "notes": {
+    "excluded": [
+      "nameOrig",
+      "nameDest",
+      "isFlaggedFraud",
+      "step (used for the split)"
+    ],
+    "balances": {
+      "A_all_with_balances": [
+        "oldbalanceOrg",
+        "newbalanceOrig",
+        "oldbalanceDest",
+        "newbalanceDest"
+      ],
+      "D_pre_transaction_balances": [
+        "oldbalanceOrg",
+        "oldbalanceDest"
+      ]
+    }
+  }
+}

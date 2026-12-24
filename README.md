@@ -11,7 +11,8 @@ Extended study for a research paper by Mert Sahbandar, supervised by Dr. Ali Gü
 | 1. Data exploration | Class balance, feature types, missing values, time column, split preview | ✅ Done |
 | 2. Experiments | Same pipeline on all three datasets with class-weighted logistic regression | ✅ Done |
 | 3. Baselines | Random forest and XGBoost on the same splits and metrics (3 × 3 comparison) | ✅ Done |
-| 4. Writing | Paper: introduction, related work, method, experiments, results, discussion, conclusion | ⏳ Next |
+| A. Roadmap experiments | Reproducibility rerun, walk-forward evaluation, operational thresholds, feature audit and ablation, time-block bootstrap | ✅ Done |
+| 4. Writing | 4-page paper for SIU 2027 (IEEE two-column) | ✅ Draft under supervisor review |
 
 ## Datasets
 
@@ -62,6 +63,28 @@ PaySim sensitivity (test AP):
 | XGBoost | 0.971 | 0.228 | 0.969 |
 
 Full tables, thresholds, selected settings, feature importance and paired differences are in [`results/`](results) and in each notebook.
+
+## Roadmap experiments (Phase A)
+
+Added after the supervisor's roadmap. Notebooks in [`notebooks/phase_a`](notebooks/phase_a), results in [`results/phase_a`](results/phase_a).
+
+| Point | Notebook | What it adds |
+|---|---|---|
+| 1. Validate the pipeline | `A1`, `A2`, `A4` | Rerun on different hardware: all main results reproduced to within 0.0001 AP; validation and test scores saved |
+| 2. Walk-forward evaluation | `A6_walkforward_*` | Logistic regression and XGBoost in four consecutive future periods, retrained before each |
+| 4. Operational thresholds | `A5_analysis` | Thresholds set on validation by fixed false-positive rate, fixed review capacity or cost ratio; test workload, precision and recall |
+| 5. Feature audit | `A1`, `A3`, `A4` | PaySim with pre-transaction balances only (variant D); IEEE-CIS feature-group ablation; ULB amount and time-of-day ablation |
+| 6. Uncertainty | `A5_analysis` | Time-block bootstrap (50 contiguous blocks) next to the stratified bootstrap; AP by time period |
+
+**Key findings**
+
+- **PaySim at decision time (variant D):** with only the balances known before the transaction, XGBoost kept test AP 0.918 and random forest 0.852, while logistic regression fell to 0.255. The post-transaction balances inflate results modestly for tree models and severely for the linear model.
+- **Walk-forward on IEEE-CIS:** XGBoost stayed between AP 0.50 and 0.56 in all four periods, while logistic regression fell from 0.46 to 0.18; the XGBoost advantage grew from +0.09 to +0.34 with every interval above zero.
+- **IEEE-CIS ablation:** removing the Vesta features raised the test AP of logistic regression from 0.198 to 0.240 although its validation AP fell, which points to features whose relation to fraud changes over time. No single group was critical for XGBoost.
+- **Time-block bootstrap:** intervals are wider, but no conclusion changes.
+- **Operational thresholds:** with a review capacity of 0.5% of transactions, XGBoost caught 98% of PaySim (D) frauds but only 11% of IEEE-CIS frauds, and a threshold fixed on validation produced more alerts than planned when the fraud rate rose.
+
+The Phase A notebooks were run on a 12-core Linux server with the same library versions as Colab, using [`scripts/setup.sh`](scripts/setup.sh) and [`scripts/run_all.sh`](scripts/run_all.sh) (copy both next to the notebooks). Results are written to a local `results/` folder, or to Google Drive when run in Colab.
 
 **Reproducibility check:** the logistic regression on ULB reproduces the original course project exactly (test AP 0.7473, C = 10, the same bootstrap interval), and a second independent run of the ULB notebook gave identical numbers.
 
